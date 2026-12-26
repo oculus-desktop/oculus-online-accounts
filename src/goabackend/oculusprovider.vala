@@ -379,15 +379,13 @@ namespace Goa {
                     invocation.return_gerror (to_goa_error (e));
                 }
 
-                release.begin ();
-            }
-
-            /* Unsubscribing belongs to the main loop, where the signal is delivered */
-            private async void release () {
-                var held = this;
-                Idle.add (release.callback);
-                yield;
-                held.caller.release ();
+                /* Unsubscribing belongs to the main loop, where the signal is delivered. Not an async method: the
+                 * main loop could resume and free it while this thread was still inside it. */
+                var held = caller;
+                Idle.add (() => {
+                    held.release ();
+                    return Source.REMOVE;
+                });
             }
         }
 
