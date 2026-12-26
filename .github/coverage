@@ -2,3 +2,6 @@
 # GNOME's own sources, and goaprovider.vala, which is its goaprovider.c ported: new-code-coverage holds that one
 exclude *.c
 exclude src/goabackend/goaprovider.vala
+# Nothing to run: a binding GNOME ships, and a list of error codes
+exclude src/goa/Goa-1.0-custom.vala
+exclude src/goaoculus/errors.vala
