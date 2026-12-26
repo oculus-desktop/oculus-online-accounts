@@ -11,6 +11,7 @@ if enable_goabackend
     'goa-account-fedora.svg',
     'goa-account-google.svg',
     'goa-account-ms365.svg',
+    'goa-account-oculus.svg',
     'goa-account-owncloud.svg',
   ]
   icon_symbolic_data += [

@@ -1,5 +1,5 @@
 project(
-  'gnome-online-accounts', 'c',
+  'gnome-online-accounts', 'c', 'vala',
   version: '3.58.1',
   license: 'LGPL2+',
   default_options: [
@@ -239,6 +239,9 @@ top_inc = include_directories('.')
 
 subdir('data')
 subdir('src')
+if enable_goabackend
+  subdir('tests')
+endif
 
 enable_documentation = get_option('documentation')
 enable_man = get_option('man')

@@ -1,0 +1,5 @@
+-Ddocumentation=false
+-Dman=false
+-Dfedora=true
+# Sign in to the tests' own server: without this the end-to-end test is not built
+-Doculus_test_server=true

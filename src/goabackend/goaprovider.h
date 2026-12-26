@@ -30,9 +30,27 @@
 G_BEGIN_DECLS
 
 #define GOA_TYPE_PROVIDER         (goa_provider_get_type ())
-G_DECLARE_DERIVABLE_TYPE (GoaProvider, goa_provider, GOA, PROVIDER, GObject);
+#define GOA_PROVIDER(obj)         (G_TYPE_CHECK_INSTANCE_CAST ((obj), GOA_TYPE_PROVIDER, GoaProvider))
+#define GOA_IS_PROVIDER(obj)      (G_TYPE_CHECK_INSTANCE_TYPE ((obj), GOA_TYPE_PROVIDER))
+#define GOA_PROVIDER_CLASS(klass)    (G_TYPE_CHECK_CLASS_CAST ((klass), GOA_TYPE_PROVIDER, GoaProviderClass))
+#define GOA_IS_PROVIDER_CLASS(klass) (G_TYPE_CHECK_CLASS_TYPE ((klass), GOA_TYPE_PROVIDER))
+#define GOA_PROVIDER_GET_CLASS(obj)  (G_TYPE_INSTANCE_GET_CLASS ((obj), GOA_TYPE_PROVIDER, GoaProviderClass))
 
+typedef struct _GoaProvider GoaProvider;
+typedef struct _GoaProviderClass GoaProviderClass;
 typedef struct _GoaProviderPrivate GoaProviderPrivate;
+
+/* The class is written in Vala (goaprovider.vala), which gives every class a private pointer: the providers
+ * in C embed this struct, so it has to have the same size here. */
+struct _GoaProvider
+{
+  GObject parent_instance;
+  GoaProviderPrivate *priv;
+};
+
+GType                  goa_provider_get_type                     (void) G_GNUC_CONST;
+
+G_DEFINE_AUTOPTR_CLEANUP_FUNC (GoaProvider, g_object_unref)
 
 const gchar           *goa_provider_get_provider_type            (GoaProvider            *self);
 

@@ -17,7 +17,10 @@ libgoa_backend_sources = files(
   'goamsgraphprovider.c',
   'goaobjectskeletonutils.c',
   'goaowncloudprovider.c',
-  'goaprovider.c',
+  'goaprovider.vala',
+  'vapi/goabackend-enums.vapi',
+  'oculusprovider.vala',
+  'oculuswebpage.vala',
   'goaproviderdialog.c',
   'goarestproxy.c',
   'goaserviceconfig.c',
@@ -65,6 +68,8 @@ libgoa_backend_sources += priv_enum_sources
 
 incs = common_incs
 
+webkitgtk_dep = dependency('webkitgtk-6.0')
+
 deps = [
   gtk_dep,
   json_glib_dep,
@@ -74,9 +79,30 @@ deps = [
   libsoup_dep,
   libxml_dep,
   rest_dep,
+  webkitgtk_dep,
+  libgoa_oculus_dep,
 ]
 
-cflags = [
+# A test build signs in to the tests' own server and takes the test programs for programs of the system
+if get_option('oculus_test_server')
+  oculus_issuer = 'http://127.0.0.1:47213'
+  oculus_helper = meson.current_build_dir() / 'goa-oculus-approval'
+  oculus_usr_dir = meson.project_build_root() / 'tests'
+else
+  oculus_issuer = get_option('oculus_issuer')
+  oculus_helper = goa_libexecdir / 'goa-oculus-approval'
+  oculus_usr_dir = '/usr'
+endif
+
+oculus_cflags = [
+  '-DGOA_OCULUS_ISSUER="@0@"'.format(oculus_issuer),
+]
+
+cflags = oculus_cflags + [
+  '-DGOA_OCULUS_CLIENT_ID="@0@"'.format(get_option('oculus_client_id')),
+  '-DGOA_OCULUS_REDIRECT_URI="com.oculusdesktop.onlineaccounts:/callback"',
+  '-DGOA_OCULUS_HELPER_PATH="@0@"'.format(oculus_helper),
+  '-DGOA_OCULUS_USR_DIR="@0@"'.format(oculus_usr_dir),
   '-DG_LOG_DOMAIN="GoaBackend"',
   '-DGOA_API_IS_SUBJECT_TO_CHANGE',
   '-DGOA_BACKEND_COMPILATION',
@@ -97,6 +123,31 @@ if enable_fedora or enable_kerberos
   deps += [gcr_dep]
 endif
 
+# What is written in Vala. The providers still in C are switched on the way goaprovider.c did it with #ifdef.
+assert(enable_introspection and enable_vapi, 'goabackend is partly Vala and needs the goa vapi')
+
+# --abi-stability: without it valac gives GoaProvider a private pointer, which the C providers' instance structs
+# have no room for
+vala_args = ['--target-glib=2.84', '--abi-stability']
+foreach provider, enabled : {
+  'GOA_OCULUS': true,
+  'GOA_GOOGLE': enable_google,
+  'GOA_OWNCLOUD': get_option('owncloud'),
+  'GOA_EXCHANGE': enable_exchange,
+  'GOA_FEDORA': enable_fedora,
+  'GOA_IMAP_SMTP': enable_imap_smtp,
+  'GOA_WEBDAV': get_option('webdav'),
+  'GOA_KERBEROS': enable_kerberos or enable_fedora,
+  'GOA_MS_GRAPH': get_option('ms_graph'),
+}
+  if enabled
+    vala_args += ['-D', provider]
+  endif
+endforeach
+
+cflags += ['-include', 'config.h']
+deps += [libgoa_vapi]
+
 libgoa_backend = shared_library(
   goa_backend_api_name,
   libgoa_backend_sources,
@@ -104,6 +155,7 @@ libgoa_backend = shared_library(
   include_directories: incs,
   dependencies: deps,
   c_args: cflags,
+  vala_args: vala_args,
   install: true
 )
 
@@ -136,6 +188,21 @@ executable('goa-oauth2-handler',
   c_args: [
     '-DG_LOG_DOMAIN="@0@"'.format('goa-oauth2-handler'),
   ],
+  include_directories: common_incs,
+  install: true,
+  install_dir: goa_libexecdir,
+)
+
+# The window where the person allows an app: the daemon has none of its own
+executable('goa-oculus-approval',
+  ['oculusapproval.vala', 'oculuswebpage.vala'],
+  dependencies: [libadwaita_dep, webkitgtk_dep, libgoa_oculus_dep, meson.get_compiler('vala').find_library('posix')],
+  c_args: oculus_cflags + [
+    '-DG_LOG_DOMAIN="goa-oculus-approval"',
+    '-DGETTEXT_PACKAGE="gnome-online-accounts"',
+    '-include', 'glib/gi18n-lib.h',
+  ],
+  vala_args: ['--target-glib=2.84'],
   include_directories: common_incs,
   install: true,
   install_dir: goa_libexecdir,

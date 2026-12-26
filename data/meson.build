@@ -21,7 +21,7 @@ if enable_goabackend
     )
   endforeach
 
-  oauth2_schemes = ['x-scheme-handler/goa-oauth2']
+  oauth2_schemes = ['x-scheme-handler/goa-oauth2', 'x-scheme-handler/com.oculusdesktop.onlineaccounts']
   if enable_google
     parts = google_client_id.split('.')
     reversed = []

@@ -26,3 +26,6 @@ option('introspection', type: 'boolean', value: true, description: 'Enable GObje
 option('man', type: 'boolean', value: true, description: 'enable man pages')
 option('template_file', type: 'string', value: '', description: 'Path to the template file')
 option('vapi', type: 'boolean', value: true, description: 'build Vala binding')
+option('oculus_issuer', type: 'string', value: 'https://accounts.oculusdesktop.com', description: 'The server of Oculus Desktop accounts')
+option('oculus_client_id', type: 'string', value: '041c3c5f-8d06-430d-914c-883004f80e03', description: 'Online Accounts as a client of that server')
+option('oculus_test_server', type: 'boolean', value: false, description: 'Build for the tests: a local server and test programs in place of the real ones')

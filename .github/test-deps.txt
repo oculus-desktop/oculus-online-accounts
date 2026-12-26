@@ -1,0 +1,19 @@
+# All it takes to build and test: CI reads this before packages has the spec
+pkgconfig(dbus-1)
+pkgconfig(gcr-4)
+pkgconfig(gio-2.0)
+pkgconfig(gio-unix-2.0)
+pkgconfig(gnutls)
+pkgconfig(gobject-introspection-1.0)
+pkgconfig(gtk4)
+pkgconfig(json-glib-1.0)
+pkgconfig(krb5)
+pkgconfig(libadwaita-1)
+pkgconfig(libkeyutils)
+pkgconfig(libsecret-1)
+pkgconfig(libsoup-3.0)
+pkgconfig(libxml-2.0)
+pkgconfig(rest-1.0)
+pkgconfig(webkitgtk-6.0)
+# The secret service of the end-to-end test
+gnome-keyring

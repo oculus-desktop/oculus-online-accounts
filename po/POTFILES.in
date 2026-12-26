@@ -15,11 +15,13 @@ src/goabackend/goamailclient.c
 src/goabackend/goamsgraphprovider.c
 src/goabackend/goaoauth2provider.c
 src/goabackend/goaowncloudprovider.c
-src/goabackend/goaprovider.c
+src/goabackend/goaprovider.vala
 src/goabackend/goaproviderdialog.c
 src/goabackend/goasmtpauth.c
 src/goabackend/goautils.c
 src/goabackend/goawebdavprovider.c
+src/goabackend/oculusapproval.vala
+src/goabackend/oculusprovider.vala
 src/goaidentity/goaidentityservice.c
 src/goaidentity/goakerberosidentity.c
 src/goaidentity/goakerberosidentitymanager.c

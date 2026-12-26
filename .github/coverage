@@ -1,0 +1,4 @@
+80
+# GNOME's own sources, and goaprovider.vala, which is its goaprovider.c ported: new-code-coverage holds that one
+exclude *.c
+exclude src/goabackend/goaprovider.vala

@@ -9,6 +9,7 @@ if enable_goabackend
     subdir('goaidentity')
   endif
 
+  subdir('goaoculus')
   subdir('goabackend')
   subdir('daemon')
 endif
