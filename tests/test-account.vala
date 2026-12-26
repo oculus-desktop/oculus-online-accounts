@@ -245,10 +245,18 @@ public static int main (string[] args) {
         Environment.set_variable ("XAUTHORITY", xauthority, true);
     }
 
-    var keyring = start (
-        { "gnome-keyring-daemon", "--foreground", "--unlock", "--components=secrets" },
-        "test"
-    );
+    string[] command = { "gnome-keyring-daemon", "--foreground", "--unlock", "--components=secrets" };
+    /* As root in a container it cannot keep CAP_IPC_LOCK and gives up; with no capabilities it does not try */
+    if (Posix.getuid () == 0) {
+        string[] bare = { "setpriv", "--bounding-set=-all", "--inh-caps=-all" };
+        foreach (unowned string argument in command) {
+            bare += argument;
+        }
+
+        command = bare;
+    }
+
+    var keyring = start (command, "test");
 
     try {
         mock = new Mock.MockServer (47213);

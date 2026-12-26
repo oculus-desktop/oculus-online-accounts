@@ -17,3 +17,4 @@ pkgconfig(rest-1.0)
 pkgconfig(webkitgtk-6.0)
 # The secret service of the end-to-end test
 gnome-keyring
+util-linux
