@@ -235,9 +235,25 @@ private void test_show_account () {
     window.destroy ();
 }
 
+/* Kept to the end: taking it down would wait for every connection to be dropped */
+private TestDBus bus;
+
 public static int main (string[] args) {
     OwnDirs.use_own_dirs ();
     Test.init (ref args);
+
+    /* A bus of the test's own, however it is run. up() takes the display away, which the dialog test needs. */
+    var display = Environment.get_variable ("DISPLAY");
+    var xauthority = Environment.get_variable ("XAUTHORITY");
+    bus = new TestDBus (TestDBusFlags.NONE);
+    bus.up ();
+    if (display != null) {
+        Environment.set_variable ("DISPLAY", display, true);
+    }
+    if (xauthority != null) {
+        Environment.set_variable ("XAUTHORITY", xauthority, true);
+    }
+
     Test.add_func ("/providers/get-all", test_get_all);
     Test.add_func ("/providers/oculus", test_oculus);
     Test.add_func ("/providers/ensure-credentials", test_ensure_credentials);
@@ -246,5 +262,8 @@ public static int main (string[] args) {
     Test.add_func ("/providers/feature-is-enabled", test_feature_is_enabled);
     Test.add_func ("/providers/goa-conf", test_goa_conf);
     Test.add_func ("/providers/show-account", test_show_account);
-    return Test.run ();
+    var status = Test.run ();
+
+    bus.stop ();
+    return status;
 }
