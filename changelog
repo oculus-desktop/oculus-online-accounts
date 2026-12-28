@@ -1,0 +1,30 @@
+* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- chore: merge upstream GNOME/gnome-online-accounts (102db977)
+- Update Latvian translation
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+- chore: merge upstream GNOME/gnome-online-accounts (40babfd5)
+- Update Azerbaijani translation
+- Update Slovak translation
+- Update Slovak translation
+- Update Catalan (Valencian) translation
+- Update Catalan (Valencian) translation
+- Update Catalan (Valencian) translation
+- Update Indonesian translation
+- Add Maori translation
+- Add Azerbaijani translation
+- Update Chinese (Taiwan) translation
+- Replace some obsolete wiki.gnome.org URIs
+- Update Karbi translation
+- Update Finnish translation
+- Update Chinese (China) translation
+- Update Italian translation
+- Update Belarusian translation
+- Add Norwegian Nynorsk translation
+- Update Thai translation
+- Add Lao translation
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Oculus Desktop's own version of GNOME Online Accounts 3.58.1, replacing the rebuild: Oculus Desktop accounts, which give
+  each app a token of its own
+
